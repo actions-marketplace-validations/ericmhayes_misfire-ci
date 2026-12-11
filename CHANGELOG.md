@@ -7,6 +7,17 @@ changes). Dates are absolute (YYYY-MM-DD).
 
 ## [Unreleased]
 
+## [0.1.8] — 2026-11-30
+
+### Added
+- **`misfire init`** — scaffolds `.github/workflows/misfire.yml` into the current
+  repo, auto-detecting the CI workflow to watch. Collapses setup to one command
+  (`pip install misfire-ci && misfire init`). Flags: `--ci-workflow`, `--provider`,
+  `--path`, `--force`.
+- **Documented fully-local (Ollama) usage** — run Misfire against a local,
+  OpenAI-compatible model server (no cloud, no key, logs never leave the machine)
+  via `OPENAI_BASE_URL`. See the guide's providers section.
+
 ## [0.1.7] — 2026-11-23
 
 ### Changed

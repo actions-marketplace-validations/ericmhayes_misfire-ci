@@ -22,8 +22,10 @@ only: it never blocks, merges, or changes code.
 
 **Bring your own key.** Misfire runs on **Claude or OpenAI** (pick with
 `--provider`; the OpenAI path also drives OpenAI-compatible endpoints like GitHub
-Models / Copilot). It never provides an API key — you set your own, and every
-analysis is billed to your account. The local `--no-ai` mode needs no key.
+Models / Copilot, or a **fully local [Ollama](https://ollama.com) server** — no
+cloud, no key, logs never leave your machine). It never provides an API key — you
+set your own, and every analysis is billed to your account. The local `--no-ai`
+mode needs no key either.
 
 ## How it works
 
@@ -39,6 +41,10 @@ OpenAI today, more easily added — so the shared tools and prompt don't change
 when you switch provider with `--provider`.
 
 ## Usage
+
+**Fastest path:** `pip install misfire-ci && misfire init` scaffolds the workflow
+below for you — it auto-detects your CI workflow's name. Then add your API key
+secret and commit. Prefer to do it by hand?
 
 Add a workflow that runs **after** your CI workflow and comments on red builds.
 Using the decoupled `workflow_run` trigger means Misfire gets a write-scoped
